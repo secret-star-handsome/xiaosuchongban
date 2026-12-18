@@ -31,6 +31,10 @@ namespace Xiaosu.Platform
             return false;
         }
 
+        public void SetActivatable(bool enabled) { }
+
+        public void ResetPosition() { }
+
         public void SetAlwaysOnTop(bool enabled) { }
 
         public void SetClickThrough(bool enabled) { }

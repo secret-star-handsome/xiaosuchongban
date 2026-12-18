@@ -33,6 +33,7 @@ namespace Xiaosu.Platform.Windows
         private int _lastStyleCheckTick;
         private bool _dynamicStyleApplied;
         private bool _dynamicInteractive;
+        private bool _activatable;
 
         public event Action<DesktopWindowEvent> StateChanged;
 
@@ -161,6 +162,29 @@ namespace Xiaosu.Platform.Windows
 
             if (enabled) ApplyRegion();
             else RemoveRegion();
+        }
+
+        public void SetActivatable(bool enabled)
+        {
+            if (_activatable == enabled) return;
+            _activatable = enabled;
+            if (_hwnd == IntPtr.Zero) return;
+
+            ApplyStyles();
+            _dynamicStyleApplied = false;
+            if (enabled)
+            {
+                NativeMethods.SetForegroundWindow(_hwnd);
+            }
+        }
+
+        public void ResetPosition()
+        {
+            if (_hwnd == IntPtr.Zero) return;
+            if (_attachment != null) _attachment.OnDragStarted();
+            PositionBottomRight();
+            if (_alwaysOnTop) SetWindowPosToTopmost();
+            _dynamicStyleApplied = false;
         }
 
         public void MoveTo(int x, int y)
@@ -357,7 +381,9 @@ namespace Xiaosu.Platform.Windows
             NativeMethods.SetWindowLongPtr(_hwnd, NativeMethods.GWL_STYLE, new IntPtr(style));
 
             long exStyle = _originalExStyle;
-            exStyle |= NativeMethods.WS_EX_NOACTIVATE | NativeMethods.WS_EX_TOOLWINDOW;
+            exStyle |= NativeMethods.WS_EX_TOOLWINDOW;
+            if (_activatable) exStyle &= ~NativeMethods.WS_EX_NOACTIVATE;
+            else exStyle |= NativeMethods.WS_EX_NOACTIVATE;
             if (_alwaysOnTop) exStyle |= NativeMethods.WS_EX_TOPMOST;
             else exStyle &= ~NativeMethods.WS_EX_TOPMOST;
             exStyle &= ~NativeMethods.WS_EX_APPWINDOW;
@@ -479,7 +505,8 @@ namespace Xiaosu.Platform.Windows
             {
                 long style = NativeMethods.GetWindowLongPtr(_hwnd, NativeMethods.GWL_STYLE).ToInt64();
                 long exStyle = NativeMethods.GetWindowLongPtr(_hwnd, NativeMethods.GWL_EXSTYLE).ToInt64();
-                long requiredEx = NativeMethods.WS_EX_NOACTIVATE | NativeMethods.WS_EX_TOOLWINDOW;
+                long requiredEx = NativeMethods.WS_EX_TOOLWINDOW;
+                if (!_activatable) requiredEx |= NativeMethods.WS_EX_NOACTIVATE;
                 if (_alwaysOnTop) requiredEx |= NativeMethods.WS_EX_TOPMOST;
 
                 styleLost =
@@ -665,7 +692,7 @@ namespace Xiaosu.Platform.Windows
             switch (msg)
             {
                 case NativeMethods.WM_MOUSEACTIVATE:
-                    return (IntPtr)NativeMethods.MA_NOACTIVATE;
+                    return (IntPtr)(_activatable ? NativeMethods.MA_ACTIVATE : NativeMethods.MA_NOACTIVATE);
 
                 case NativeMethods.WM_NCHITTEST:
                     // The window region already rejects points outside the pet.

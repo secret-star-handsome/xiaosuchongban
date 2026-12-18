@@ -25,6 +25,15 @@ namespace Xiaosu.Platform
         /// </summary>
         bool TryGetPointerNormalized(out float normalizedX, out float normalizedY);
 
+        /// <summary>
+        /// Temporarily allow the window to take keyboard focus (used while the chat input
+        /// is being edited). When false the window stays WS_EX_NOACTIVATE.
+        /// </summary>
+        void SetActivatable(bool enabled);
+
+        /// <summary>Move the pet back to its default desktop corner and detach from any target.</summary>
+        void ResetPosition();
+
         event Action<DesktopWindowEvent> StateChanged;
     }
 }

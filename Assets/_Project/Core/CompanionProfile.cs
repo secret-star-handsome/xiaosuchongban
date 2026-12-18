@@ -20,6 +20,9 @@ namespace Xiaosu.Core
         public bool ProactiveConversationEnabled;
         public bool Muted;
         public string TonePreference = string.Empty;
+
+        /// <summary>Rest reminder interval in minutes; 0 disables the reminder (M1/FUMI-50).</summary>
+        public int RestReminderMinutes;
     }
 
     [Serializable]

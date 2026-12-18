@@ -47,6 +47,7 @@ namespace Xiaosu.Platform.Windows
         internal const uint WM_DPICHANGED = 0x02E0;
 
         internal const int HTCLIENT = 1;
+        internal const int MA_ACTIVATE = 1;
         internal const int MA_NOACTIVATE = 3;
 
         internal const int VK_LBUTTON = 0x01;
@@ -138,6 +139,9 @@ namespace Xiaosu.Platform.Windows
 
         [DllImport("user32.dll")]
         internal static extern bool IsWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        internal static extern bool SetForegroundWindow(IntPtr hWnd);
 
         [DllImport("user32.dll")]
         internal static extern bool IsWindowVisible(IntPtr hWnd);

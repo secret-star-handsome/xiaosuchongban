@@ -145,6 +145,29 @@ namespace Xiaosu.Platform.Mac
             }
         }
 
+        public void SetActivatable(bool enabled) { }
+
+        public void ResetPosition()
+        {
+            if (!_ready) return;
+            try
+            {
+                PetRect work;
+                if (petmac_get_work_area(out work) == 0) return;
+                double width = _settings.EffectiveWidthDip;
+                double height = _settings.EffectiveHeightDip;
+                double margin = _settings.InitialMarginDip;
+                petmac_set_frame(
+                    work.x + work.width - width - margin,
+                    work.y + work.height - height - margin,
+                    width, height);
+            }
+            catch (Exception)
+            {
+                // Plugin may not be present in an unsupported build.
+            }
+        }
+
         public void SetAlwaysOnTop(bool enabled)
         {
             _alwaysOnTop = enabled;
