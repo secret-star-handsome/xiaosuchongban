@@ -13,6 +13,7 @@
     "com.unity.test-framework": "1.6.0",
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.ugui": "2.0.0",
     "com.vrmc.vrm": "0.131.5"
   }
 }

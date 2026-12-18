@@ -7,6 +7,7 @@
     "Xiaosu.CompanionAI.LLM",
     "Xiaosu.CompanionAI.Speech",
     "Xiaosu.Platform",
+    "Xiaosu.UI",
     "Unity.RenderPipelines.Universal.Runtime",
     "Unity.RenderPipelines.Core.Runtime"
   ],

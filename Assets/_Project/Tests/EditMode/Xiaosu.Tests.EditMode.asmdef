@@ -5,7 +5,8 @@
     "Xiaosu.Bootstrap",
     "Xiaosu.Core",
     "Xiaosu.CompanionAI.LLM",
-    "Xiaosu.Platform"
+    "Xiaosu.Platform",
+    "Xiaosu.UI"
   ],
   "noEngineReferences": false,
   "includePlatforms": [
